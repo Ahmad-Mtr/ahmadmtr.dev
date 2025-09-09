@@ -30,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${monaSans.variable} ${geistMono.variable} antialiased bg-background`}
+        className={`${monaSans.variable} ${geistMono.variable} antialiased dark bg-background`}
       >
         {children}
       </body>

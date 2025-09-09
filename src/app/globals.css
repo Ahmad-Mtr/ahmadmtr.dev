@@ -217,10 +217,35 @@
 
 @layer base {
   * {
+    /* --background: oklch(0.1787 0.0015 56.52);
+    --muted: oklch(0.252 0 0);
+    --muted-foreground: oklch(0.7699 0 0);
+    --accent: oklch(0.285 0 0); */
+    /* scrollbar-width: thin; */
+    scrollbar-color: oklch(0.252 0 0) transparent;
+    
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+  }
+
+  ::-webkit-scrollbar{
+    width: 12px;
+  }
+
+  ::-webkit-scrollbar-track{
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb{
+    background: oklch(0.252 0 0);
+    border-radius: 6px;
+    border: 2px solid transparent;
+  }
+
+  ::-webkit-scrollbar-thumb:hover{
+    background: #444;
   }
 }
 
