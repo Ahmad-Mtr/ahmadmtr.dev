@@ -58,17 +58,19 @@ export const Spotlight = ({ className, fill }: SpotlightProps) => {
   );
 };
 
-export const Spotlights = () => {
+export const Spotlights = ({ className, fill }: SpotlightProps) => {
   return (
     <>
       <Spotlight
         className={cn(
-          "-top-40 left-0  md:-top-120 md:left-180 lg:w-[100%] fill-geebung-400/80"
+          "-top-40 left-0  md:-top-120 md:left-180 lg:w-[100%] fill-geebung-400/80",
+          className
         )}
       />
       <Spotlight
         className={cn(
-          "-top-40 left-0  md:-top-130 md:left-150 lg:w-[90%] fill-green-500"
+          "-top-40 left-0  md:-top-130 md:left-150 lg:w-[90%] fill-green-500",
+          className
         )}
       />
 
@@ -77,15 +79,16 @@ export const Spotlights = () => {
       <Spotlight className={cn("top-40    right-0   md:top-60 md:right-60", className)} fill="indigo" />
       */}
 
-
       <Spotlight
         className={cn(
-          "top-40 left-0  md:top-0 md:-left-20 fill-geebung-500/80"
+          "top-40 left-0  md:top-0 md:-left-20 fill-geebung-500/80",
+          className
         )}
       />
       <Spotlight
         className={cn(
-          "top-20 left-0  md:top-0 md:left-0 fill-green-400"
+          "top-20 left-0  md:top-0 md:left-0 fill-green-400",
+          className
         )}
       />
     </>
