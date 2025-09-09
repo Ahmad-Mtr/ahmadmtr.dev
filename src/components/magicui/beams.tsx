@@ -105,6 +105,8 @@ const LightRay = React.memo<LightRayProps>(
   }
 );
 
+LightRay.displayName = "LightRay";
+
 export const BEAMS: React.FC<GridBeamsProps> = ({
   children,
   className,
