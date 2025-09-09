@@ -1,19 +1,19 @@
-import Image from "next/image";
+import About from "@/components/About";
 import Hero from "@/components/Hero";
-import { AuroraBackground } from "@/components/ui/aurora-background";
+import { Spotlights } from "@/components/ui/spotlight";
 
 export default function Home() {
   return (
-    <div className="min-h-screen dark bg-gradient-to-br from-neutral-950 to-neutral-900">
-      <AuroraBackground>
-        <div className="relative ">
-          {/* <LandingNav /> */}
-          <main className="min-h-full ">
-            <Hero />
-          </main>
-          {/* <Footer /> */}
-        </div>
-      </AuroraBackground>
+    <div className="min-h-screen dark bg-background overflow-hidden">
+      <Spotlights className="hidden md:block" />
+      <div className="relative">
+        {/* Nav */}
+        <main className="flex flex-col justify-center items-center">
+          <Hero />
+          <About />
+        </main>
+        {/* Footer */}
+      </div>
     </div>
   );
 }
