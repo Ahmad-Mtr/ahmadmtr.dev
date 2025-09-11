@@ -19,7 +19,7 @@ const generateRayConfig = (index: number, total: number) => {
     delay: -variation * 10,
     swayDuration: 12 + variation * 9,
     swayDelay: -variation * 10,
-    blur: 24 + variation * 9,
+    blur: 17 + variation * 9,
     strongSway: index % 2 === 0,
   };
 };

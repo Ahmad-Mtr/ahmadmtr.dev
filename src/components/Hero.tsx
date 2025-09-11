@@ -2,13 +2,78 @@
 import React from "react";
 import { BEAMS } from "@/components/magicui/beams";
 import Image from "next/image";
-
 import { motion } from "motion/react";
-const heroText = (
-  <>
-    Crafting user-centric experiences <br /> for Web, Mobile, and UI
-  </>
-);
+import { delay } from "motion";
+
+const heroText = [
+  "Crafting user-centric experiences",
+  "for Web, Mobile, and UI",
+];
+
+const WordReveal = ({
+  children,
+  delay = 0,
+  className = "",
+}: {
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
+}) => {
+  return (
+    <span className={`relative inline-block ${className}`}>
+      <motion.span
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.6 }}
+        transition={{
+          duration: 2.4,
+          delay: delay + 0.3,
+          ease: [0.25, 0.1, 0.25, 1],
+        }}
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r bg-clip-text text-transparent from-foreground to-temerald-500 blur-xs"
+      >
+        {children}
+      </motion.span>
+      <motion.span
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.4 }}
+        transition={{
+          duration: 2.4,
+          delay: delay + 0.4,
+          ease: [0.25, 0.1, 0.25, 1],
+        }}
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r bg-clip-text text-transparent from-foreground to-temerald-500 blur-sm md:blur-md"
+      >
+        {children}
+      </motion.span>
+      <motion.span
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.2 }}
+        transition={{
+          duration: 2.4,
+          delay: delay + 0.5,
+          ease: [0.25, 0.1, 0.25, 1],
+        }}
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r bg-clip-text text-transparent from-foreground to-temerald-500 blur-md md:blur-lg"
+      >
+        {children}
+      </motion.span>
+
+      {/* Main Shit */}
+      <motion.span
+        initial={{ opacity: 0, y: 32, filter: "blur(8px)" }}
+        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        transition={{ duration: 1.6, delay: delay, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-10"
+      >
+        {children}
+      </motion.span>
+    </span>
+  );
+};
+
 const Hero = () => {
   return (
     <div className="min-h-screen w-screen ">
@@ -30,28 +95,36 @@ const Hero = () => {
               drop-shadow(0 0 10px oklch(0.9253 0.0797 156.69 / 0.4))
               drop-shadow(0 0 30px oklch(0.8712 0.1363 154.45 / 0.2))
             `,
+              lineHeight: "1.2",
             }}
           >
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r bg-clip-text text-transparent from-foreground to-temerald-500  blur-xs opacity-60"
-            >
-              {heroText}
-            </span>
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r bg-clip-text text-transparent from-foreground to-temerald-500 blur-sm md:blur-md opacity-40"
-            >
-              {heroText}
-            </span>
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r bg-clip-text text-transparent from-foreground to-temerald-500 blur-md md:blur-lg opacity-20"
-            >
-              {heroText}
-            </span>
-
-            <span className="relative z-20">{heroText}</span>
+            <div className="flex flex-col items-center gap-1 md:gap-2">
+              {heroText.map((line, index) => (
+                <div
+                  key={index}
+                  className="flex-wrap flex justify-center gap-x-2 md:gap-x-4"
+                >
+                  {line.split(" ").map((word, wordIndex) => {
+                    const totalWordsBeforeLine = heroText
+                      .slice(0, index)
+                      .reduce(
+                        (acc, prevLine) => acc + prevLine.split(" ").length,
+                        0
+                      );
+                    const absoluteWordIndex = totalWordsBeforeLine + wordIndex;
+                    return (
+                      <WordReveal
+                        key={`${index}-${wordIndex}`}
+                        delay={absoluteWordIndex * 0.15 + 1.5}
+                        className="inline-block"
+                      >
+                        {word}
+                      </WordReveal>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
           </h2>
         </div>
       </BEAMS>
