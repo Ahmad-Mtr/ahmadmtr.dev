@@ -115,7 +115,7 @@ const Hero = () => {
                     return (
                       <WordReveal
                         key={`${index}-${wordIndex}`}
-                        delay={absoluteWordIndex * 0.15 + 1.5}
+                        delay={absoluteWordIndex * 0.25 + 0.9}
                         className="inline-block"
                       >
                         {word}
