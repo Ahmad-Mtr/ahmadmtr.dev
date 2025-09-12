@@ -8,6 +8,8 @@ import Github from "@/components/icons/github";
 import Telegram from "@/components/icons/telegram";
 import BlueSky from "@/components/icons/bluesky";
 import Link from "next/link";
+import { Dock, DockIcon } from "@/components/magicui/dock";
+import Socials from "@/components/Socials";
 
 export default function Home() {
   return (
@@ -15,34 +17,25 @@ export default function Home() {
       <Spotlights className="hidden md:block" />
       <div className="relative">
         <Nav />
-        <main className="flex flex-col justify-center items-center">
+
+        {/* <div className="fixed bottom-3 left-1/2 transform -translate-x-1/2 z-50">
+        
+          <div className="h-13 min-w-56 px-2 bg-gradient-to-b from-foreground/7 to-background/5 rounded-[20px] outline-1 outline-offset-[-0.50px] outline-temerald-200/20 backdrop-blur-sm inline-flex justify-center items-center gap-5 overflow-hidden text-foreground/60 text-md font-light">
+            <div className=" justify-start  transition-colors duration-100 hover:text-temerald-300">
+              <Link href={"https://blog.ahmadmtr.dev"}>Blog</Link>
+            </div>
+            <div className="justify-start transition-colors duration-100 hover:text-temerald-300">
+              <Link href={"/resume"}>View Resume</Link>
+            </div>
+           
+          </div>
+        </div> */}
+
+        <main className="flex flex-col justify-center items-center isolate">
           <Hero />
           <About />
         </main>
-        <div className="fixed bottom-6 right-2 md:right-3 z-50">
-          <div className="flex flex-col items-center justify-center text-foreground/80 gap-3 md:gap-5 ">
-            {/* <Protonmail className="w-4" /> */}
-            <Link href={"https://github.com/Ahmad-Mtr"}>
-              <Github className="size-4  transition-transform duration-300 transform hover:-translate-y-1  hover:text-temerald-400" />
-            </Link>
-
-            <Link href={"https://bsky.app/profile/ahmadmtr.dev"}>
-              <BlueSky className="size-4  transition-transform duration-300 transform hover:-translate-y-1  hover:text-temerald-400" />
-            </Link>
-            <Link href={"https://t.me/AhmadMtr"}>
-              <Telegram className="size-4  transition-transform duration-300 transform hover:-translate-y-1  hover:text-temerald-400" />
-            </Link>
-            <svg
-              width="1"
-              height="60"
-              viewBox="0 0 1 60"
-              className="stroke-foreground/30"
-              aria-hidden="true"
-            >
-              <line x1="0.5" y1="0" x2="0.5" y2="60" strokeWidth="1" />
-            </svg>
-          </div>
-        </div>
+        <Socials />
         {/* Footer */}
       </div>
     </div>

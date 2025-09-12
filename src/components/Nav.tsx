@@ -19,7 +19,7 @@ const Nav = () => {
 
   return (
     <motion.div
-      className="fixed top-0 z-50 py-3 px-4 md:px-8 w-full transition-all duration-300"
+      className="fixed top-0 z-50 py-3 px-4 md:px-8 w-full transition-all duration-300 flex items-center justify-between"
       animate={{
         backgroundColor: isScrolled
           ? "rgba(255, 255, 255, 0.1)"
@@ -42,6 +42,16 @@ const Nav = () => {
           <Logo />
         </motion.span>
       </Link>
+      <div className="hidden md:inline-flex h-12 min-w-56 px-2 bg-gradient-to-t from-foreground/7 to-background/5 rounded-lg outline-1 outline-offset-[-0.50px] outline-foreground/10 backdrop-blur-sm  justify-center items-center gap-6 overflow-hidden text-foreground/60 text-md font-normal">
+        <div className=" justify-start  transition-colors duration-100 hover:text-temerald-300 hover:underline">
+          <Link href={"https://blog.ahmadmtr.dev"}>Blog</Link>
+        </div>
+        <div className="justify-start transition-colors duration-100 hover:text-temerald-300 hover:underline">
+          <Link href={"/resume"}>View Resume</Link>
+        </div>
+        {/* <div className="justify-start  text-xl font-light ">TUI</div> */}
+        {/* <div className="justify-start  text-xl font-light ">Portfolio V1</div> */}
+      </div>
     </motion.div>
   );
 };
