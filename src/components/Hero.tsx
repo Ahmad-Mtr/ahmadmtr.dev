@@ -112,7 +112,7 @@ const Hero = () => {
           aria-hidden="true"
           className="hidden md:block absolute inset-0 object-cover object-center bg-no-repeat opacity-10 w-full"
         />
-        <div className="relative z-10 w-full min-h-screen flex flex-col items-center justify-center text-center p-4 space-y-16">
+        <div className="relative z-10 w-full min-h-screen flex flex-col items-center justify-center text-center p-4 space-y-6 md:space-y-16">
           <h2
             className="text-4xl font-light tracking-normal mx-auto md:text-7xl"
             style={{
@@ -155,7 +155,7 @@ const Hero = () => {
               ))}
             </div>
           </h2>
-          <CTA className="mt-8" />
+          <CTA className="mt-6 md:mt-8" />
         </div>
       </BEAMS>
     </section>

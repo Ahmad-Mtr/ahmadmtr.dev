@@ -11,14 +11,14 @@ export default function Logo(
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
       {...props}
-      className={cn("size-6 md:size-7 rotate-60 text-foreground", className)}
-    //   style={{ transform: "rotate(90deg)" }}
+      className={cn("size-6 md:size-7 rotate-60 text-temerald-200", className)}
+      //   style={{ transform: "rotate(90deg)" }}
     >
       <defs>
         <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="oklch(0.6602 0.1258 68.3)" />
-          <stop offset="90%" stopColor="oklch(0.7226 0.1929 149.39)" />
-          {/* <stop offset="100%" stopColor="currentColor" /> */}
+          <stop offset="40%" stopColor="oklch(0.8003 0.1821 151.71)" />
+          <stop offset="80%" stopColor="oklch(0.8712 0.1363 154.45)" />
+          <stop offset="100%" stopColor="currentColor" />
         </linearGradient>
       </defs>
       <path

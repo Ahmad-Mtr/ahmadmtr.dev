@@ -37,13 +37,16 @@ const Nav = () => {
             delay: 0.1,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="relative z-10 font-medium text-lg md:text-2xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-temerald-300 inline-flex items-center gap-x-2"
+          className="relative z-10 font-semibold text-lg md:text-2xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-temerald-300 inline-flex justify-center gap-x-2"
         >
-          <Logo />
+          <Logo /> AhmadMtr
         </motion.span>
       </Link>
 
-      <nav className="hidden md:inline-flex h-12 min-w-56 px-2 bg-gradient-to-t from-foreground/7 to-background/5 rounded-lg outline-1 outline-offset-[-0.50px] outline-foreground/10 backdrop-filter backdrop-blur-sm justify-center items-center gap-6 overflow-hidden text-foreground/60 text-md font-normal">
+      <nav className="hidden md:inline-flex h-11 min-w-72 px-2 bg-gradient-to-t from-foreground/7 to-background/5 rounded-lg outline-1 outline-offset-[-0.50px] outline-foreground/10 backdrop-filter backdrop-blur-sm justify-center items-center gap-6 overflow-hidden text-foreground/60  font-normal">
+        <div className=" justify-start  transition-colors duration-100 hover:text-temerald-300 hover:underline">
+          <Link href={"#contact"}>Contact</Link>
+        </div>
         <div className=" justify-start  transition-colors duration-100 hover:text-temerald-300 hover:underline">
           <Link href={"https://blog.ahmadmtr.dev"}>Blog</Link>
         </div>
