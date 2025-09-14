@@ -1,9 +1,11 @@
 "use client";
-import React from "react";
+import React, { use } from "react";
 import { BEAMS } from "@/components/magicui/beams";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { delay } from "motion";
+import { cn } from "@/lib/utils";
+import useBrowser from "@/hooks/useBrowser";
 
 const heroText = [
   "Crafting user-centric experiences",
@@ -14,10 +16,12 @@ const WordReveal = ({
   children,
   delay = 0,
   className = "",
+  isChromium,
 }: {
   children: React.ReactNode;
   delay?: number;
   className?: string;
+  isChromium: boolean;
 }) => {
   return (
     <span className={`relative inline-block ${className}`}>
@@ -29,8 +33,12 @@ const WordReveal = ({
           delay: delay + 0.3,
           ease: [0.25, 0.1, 0.25, 1],
         }}
+        style={{
+          willChange: "transform, opacity, filter",
+          transform: "translate3d(0, 0, 0)",
+        }}
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r bg-clip-text text-transparent from-foreground to-temerald-500 blur-xs"
+        className="hidden md:block absolute inset-0 text-temerald-200/60 blur-xs"
       >
         {children}
       </motion.span>
@@ -43,7 +51,11 @@ const WordReveal = ({
           ease: [0.25, 0.1, 0.25, 1],
         }}
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r bg-clip-text text-transparent from-foreground to-temerald-500 blur-sm md:blur-md"
+        style={{
+          willChange: "transform, opacity, filter",
+          transform: "translate3d(0, 0, 0)",
+        }}
+        className="hidden md:block absolute inset-0 text-temerald-400/40 blur-xs md:blur-md"
       >
         {children}
       </motion.span>
@@ -55,8 +67,11 @@ const WordReveal = ({
           delay: delay + 0.5,
           ease: [0.25, 0.1, 0.25, 1],
         }}
+        style={{
+          willChange: "transform, opacity, filter",
+        }}
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r bg-clip-text text-transparent from-foreground to-temerald-500 blur-md md:blur-lg"
+        className="hidden md:block absolute inset-0 text-temerald-500/20 blur-sm md:blur-lg"
       >
         {children}
       </motion.span>
@@ -66,7 +81,16 @@ const WordReveal = ({
         initial={{ opacity: 0, y: 32, filter: "blur(8px)" }}
         animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
         transition={{ duration: 1.6, delay: delay, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10"
+        style={{
+          willChange: "transform, opacity, filter",
+          transform: "translate3d(0, 0, 0)",
+          textRendering: "optimizeLegibility",
+        }}
+        className={cn(
+          "relative z-10",
+          isChromium &&
+            "text-transparent bg-clip-text bg-gradient-to-r from-foreground  to-temerald-200"
+        )}
       >
         {children}
       </motion.span>
@@ -75,6 +99,7 @@ const WordReveal = ({
 };
 
 const Hero = () => {
+  const { isChromium } = useBrowser();
   return (
     <div className="min-h-screen w-screen ">
       <BEAMS>
@@ -88,17 +113,19 @@ const Hero = () => {
         />
         <div className="relative z-10 w-full min-h-screen flex items-center justify-center text-center p-4">
           <h2
-            className="text-4xl font-light tracking-normal mx-auto md:text-7xl text-transparent bg-clip-text bg-gradient-to-r from-foreground  to-temerald-400"
+            className="text-4xl font-light tracking-normal mx-auto md:text-7xl"
             style={{
               filter: `
               drop-shadow(0 0 5px oklch(0.9627 0.0425 158.08 / 0.2))
               drop-shadow(0 0 10px oklch(0.9253 0.0797 156.69 / 0.4))
-              drop-shadow(0 0 30px oklch(0.8712 0.1363 154.45 / 0.2))
+              
             `,
               lineHeight: "1.2",
+              transform: "translate3d(0, 0, 0)",
+              textRendering: "optimizeLegibility",
             }}
           >
-            <div className="flex flex-col items-center gap-1 md:gap-2">
+            <div className="flex flex-col items-center gap-1 md:gap-2 text-transparent bg-clip-text bg-gradient-to-r from-foreground  to-temerald-400">
               {heroText.map((line, index) => (
                 <div
                   key={index}
@@ -117,6 +144,7 @@ const Hero = () => {
                         key={`${index}-${wordIndex}`}
                         delay={absoluteWordIndex * 0.25 + 0.9}
                         className="inline-block"
+                        isChromium={isChromium}
                       >
                         {word}
                       </WordReveal>

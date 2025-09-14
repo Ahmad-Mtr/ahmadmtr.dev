@@ -110,8 +110,8 @@ LightRay.displayName = "LightRay";
 export const BEAMS: React.FC<GridBeamsProps> = ({
   children,
   className,
-  rayCount = 20,
-  rayOpacity = 0.35,
+  rayCount = 20, // 7
+  rayOpacity = 0.35, // 0.6
   raySpeed = 1,
   rayLength = "50vh",
   backgroundColor = "#020412",
@@ -129,7 +129,6 @@ export const BEAMS: React.FC<GridBeamsProps> = ({
         "relative overflow-hidden bg-background bg-[radial-gradient(ellipse_at_10%_-10%,oklch(0.3921_0.0918_151.39),transparent_70%)]",
         className
       )}
-
       {...props}
     >
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
