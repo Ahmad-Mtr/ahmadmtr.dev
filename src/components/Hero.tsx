@@ -6,6 +6,7 @@ import { motion } from "motion/react";
 import { delay } from "motion";
 import { cn } from "@/lib/utils";
 import useBrowser from "@/hooks/useBrowser";
+import CTA from "./CTA";
 
 const heroText = [
   "Crafting user-centric experiences",
@@ -101,7 +102,7 @@ const WordReveal = ({
 const Hero = () => {
   const { isChromium } = useBrowser();
   return (
-    <div className="min-h-screen w-screen ">
+    <section className="min-h-screen w-screen ">
       <BEAMS>
         <Image
           src="/ambient-lights.svg"
@@ -111,7 +112,7 @@ const Hero = () => {
           aria-hidden="true"
           className="hidden md:block absolute inset-0 object-cover object-center bg-no-repeat opacity-10 w-full"
         />
-        <div className="relative z-10 w-full min-h-screen flex items-center justify-center text-center p-4">
+        <div className="relative z-10 w-full min-h-screen flex flex-col items-center justify-center text-center p-4 space-y-16">
           <h2
             className="text-4xl font-light tracking-normal mx-auto md:text-7xl"
             style={{
@@ -154,9 +155,10 @@ const Hero = () => {
               ))}
             </div>
           </h2>
+          <CTA className="mt-8" />
         </div>
       </BEAMS>
-    </div>
+    </section>
   );
 };
 
