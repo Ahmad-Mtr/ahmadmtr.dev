@@ -51,7 +51,7 @@ const Nav = () => {
           <Link href={"https://blog.ahmadmtr.dev"}>Blog</Link>
         </div>
         <div className="justify-start transition-colors duration-100 hover:text-temerald-300 hover:underline">
-          <Link href={"/resume"}>View Resume</Link>
+          <Link href={"/resume.pdf"}>View Resume</Link>
         </div>
         {/* <div className="justify-start  text-xl font-light ">TUI</div> */}
         {/* <div className="justify-start  text-xl font-light ">Portfolio V1</div> */}
