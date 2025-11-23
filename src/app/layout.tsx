@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Mona_Sans } from "next/font/google";
+import { Geist, Playfair_Display ,Geist_Mono, Mona_Sans } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -30,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${monaSans.variable} ${geistMono.variable} antialiased dark bg-background`}
+        className={`${monaSans.variable} ${geistMono.variable} antialiased dark bg-background font-sans`}
       >
         {children}
       </body>

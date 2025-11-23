@@ -114,7 +114,7 @@ const Hero = () => {
         />
         <div className="relative z-10 w-full min-h-screen flex flex-col items-center justify-center text-center p-4 space-y-6 md:space-y-16">
           <h2
-            className="text-4xl font-light tracking-normal mx-auto md:text-7xl"
+            className="text-4xl font-light   tracking-wide mx-auto md:text-7xl"
             style={{
               filter: `
               drop-shadow(0 0 5px oklch(0.9627 0.0425 158.08 / 0.2))

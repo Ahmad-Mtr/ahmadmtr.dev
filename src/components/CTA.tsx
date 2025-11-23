@@ -1,4 +1,3 @@
-"use client";
 
 import React from "react";
 import { motion } from "motion/react";
@@ -28,7 +27,7 @@ const CTA = ({ className }: { className?: string }) => {
           className
         )}
       >
-        <Link href="/">Schedule a Meeting</Link>
+        <Link href="mailto:ahmadmtr@protonmail.com">Schedule a Meeting</Link>
       </Button>
     </motion.div>
   );
