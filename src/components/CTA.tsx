@@ -22,7 +22,7 @@ const CTA = ({ className }: { className?: string }) => {
         size={"cta"}
         variant="cta"
         className={cn(
-          "bg-gradient-to-b from-foreground/10 to-background/5 hover:from-geebung-300/40 hover:to-transparent text-foreground/95 text-lg tracking-tight font-medium",
+          "bg-gradient-to-b from-foreground/10 to-background/5 hover:from-temerald-400/20 hover:to-transparent text-foreground/95 text-base tracking-normal font-medium border-t border-b border-temerald-200/30  duration-300 ease-in-out transition-colors",
           "backdrop-filter backdrop-blur-sm  transition-all",
           className
         )}

@@ -36,7 +36,7 @@ const WordReveal = ({
         }}
         style={{
           willChange: "transform, opacity, filter",
-          transform: "translate3d(0, 0, 0)",
+          // transform: "translate3d(0, 0, 0)",
         }}
         aria-hidden="true"
         className="hidden md:block absolute inset-0 text-temerald-200/60 blur-xs"
@@ -54,7 +54,7 @@ const WordReveal = ({
         aria-hidden="true"
         style={{
           willChange: "transform, opacity, filter",
-          transform: "translate3d(0, 0, 0)",
+          // transform: "translate3d(0, 0, 0)",
         }}
         className="hidden md:block absolute inset-0 text-temerald-400/40 blur-xs md:blur-md"
       >
@@ -114,10 +114,10 @@ const Hero = () => {
         />
         <div className="relative z-10 w-full min-h-screen flex flex-col items-center justify-center text-center p-4 space-y-6 md:space-y-16">
           <h2
-            className="text-4xl font-light   tracking-wide mx-auto md:text-7xl"
+            className="text-4xl font-light   tracking-normal mx-auto md:text-6xl"
             style={{
+              // drop-shadow(0 0 5px oklch(0.9627 0.0425 158.08 / 0.2))
               filter: `
-              drop-shadow(0 0 5px oklch(0.9627 0.0425 158.08 / 0.2))
               drop-shadow(0 0 10px oklch(0.9253 0.0797 156.69 / 0.4))
               
             `,

@@ -9,7 +9,7 @@ const About = () => {
       <div className="">
         <label>Note: </label>
         <span>
-          New Portfolio is Under Construction, you can contact me at:{" "}
+          This Portfolio is Under Construction, you can contact me at:{" "}
           <Button variant={"link"} className="p-0 m-0 align-baseline">
             <Link href={"mailto:ahmadmtr@protonmail.com"}>
               ahmadmtr@protonmail.com
