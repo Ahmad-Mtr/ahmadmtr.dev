@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { useSearch } from "@tanstack/react-router";
 
 type Status = "idle" | "loading" | "success" | "error";
 
 const Contact = () => {
+  const { title: prefillTitle, message: prefillMessage } = useSearch({ from: "/contact" });
   const [status, setStatus] = useState<Status>("idle");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -55,6 +57,21 @@ const Contact = () => {
         />
 
         <div className="flex flex-col gap-1.5">
+          <label htmlFor="title" className="text-sm text-muted-foreground">
+            Title
+          </label>
+          <input
+            id="title"
+            name="title"
+            type="text"
+            required
+            placeholder="What's this about?"
+            defaultValue={prefillTitle ?? ""}
+            className="w-full rounded-md border border-border bg-muted/30 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/50 outline-none focus:ring-1 focus:ring-temerald-300 transition"
+          />
+        </div>
+
+        <div className="flex flex-col gap-1.5">
           <label htmlFor="name" className="text-sm text-muted-foreground">
             Name
           </label>
@@ -92,6 +109,7 @@ const Contact = () => {
             required
             rows={5}
             placeholder="What's on your mind?"
+            defaultValue={prefillMessage ?? ""}
             className="w-full rounded-md border border-border bg-muted/30 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/50 outline-none focus:ring-1 focus:ring-temerald-300 transition resize-none"
           />
         </div>

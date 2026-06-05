@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { Link } from "@tanstack/react-router";
 import { Button } from "./ui/button";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +21,9 @@ const CTA = ({ className }: { className?: string }) => {
         )}
         asChild
       >
-        <a href="mailto:ahmadmtr@protonmail.com">Schedule a Meeting</a>
+        <Link to="/contact" search={{ title: "Schedule a Meeting", message: undefined }}>
+          Schedule a Meeting
+        </Link>
       </Button>
     </motion.div>
   );

@@ -4,7 +4,13 @@ import Nav from "@/components/Nav"
 import Socials from "@/components/Socials"
 import { Spotlights } from "@/components/ui/spotlight"
 
-export const Route = createFileRoute("/contact")({ component: ContactPage })
+export const Route = createFileRoute("/contact")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    title: typeof search.title === "string" ? search.title : undefined,
+    message: typeof search.message === "string" ? search.message : undefined,
+  }),
+  component: ContactPage,
+})
 
 function ContactPage() {
   return (
