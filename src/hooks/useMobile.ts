@@ -1,7 +1,4 @@
-"use client";
-
 import { useState, useEffect } from "react";
-import { isDataView } from "util/types";
 
 export const useMobile = () => {
   const [isMobile, setIsMobile] = useState(false);
@@ -10,37 +7,23 @@ export const useMobile = () => {
   useEffect(() => {
     const checkIsMobile = () => {
       const mediaQuery = window.matchMedia("(max-width: 768px)");
-
       const userAgent = navigator.userAgent.toLowerCase();
-      const mobileRegex =
-        /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i;
+      const mobileRegex = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i;
       const isMobileUA = mobileRegex.test(userAgent);
-
-      const isTouchDevice =
-        "ontouchstart" in window || navigator.maxTouchPoints > 0;
-
-      const isMobileResult =
-        mediaQuery.matches || (isMobileUA && isTouchDevice);
-
-      setIsMobile(isMobileResult);
+      const isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+      setIsMobile(mediaQuery.matches || (isMobileUA && isTouchDevice));
       setIsLoading(false);
     };
 
     checkIsMobile();
     const mediaQuery = window.matchMedia("(max-width: 768px)");
-    const handleResize = () => checkIsMobile();
-
-    if (mediaQuery.addEventListener) {
-      mediaQuery.addEventListener("change", handleResize);
-    } else {
-      mediaQuery.addListener(handleResize);
-    }
+    mediaQuery.addEventListener("change", checkIsMobile);
+    return () => mediaQuery.removeEventListener("change", checkIsMobile);
   }, []);
 
   return {
     isMobile,
     isLoading,
-
     isDesktop: !isMobile && !isLoading,
     isTablet: () => {
       if (typeof window === "undefined") return false;

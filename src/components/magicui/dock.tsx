@@ -1,16 +1,7 @@
-"use client";
-
 import { cva, type VariantProps } from "class-variance-authority";
-import {
-  motion,
-  MotionValue,
-  useMotionValue,
-  useSpring,
-  useTransform,
-} from "motion/react";
+import { motion, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
 import type { MotionProps } from "motion/react";
-import React, { PropsWithChildren, useRef } from "react";
-
+import { Children, cloneElement, forwardRef, isValidElement, useRef, type HTMLAttributes, type PropsWithChildren, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export interface DockProps extends VariantProps<typeof dockVariants> {
@@ -20,7 +11,7 @@ export interface DockProps extends VariantProps<typeof dockVariants> {
   disableMagnification?: boolean;
   iconDistance?: number;
   direction?: "top" | "middle" | "bottom";
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
 const DEFAULT_SIZE = 40;
@@ -32,34 +23,19 @@ const dockVariants = cva(
   "supports-backdrop-blur:bg-white/10 supports-backdrop-blur:dark:bg-black/10 mx-auto mt-8 flex h-[58px] w-max items-center justify-center gap-5 rounded-[20px] border px-8 py-2 backdrop-blur-md",
 );
 
-const Dock = React.forwardRef<HTMLDivElement, DockProps>(
-  (
-    {
-      className,
-      children,
-      iconSize = DEFAULT_SIZE,
-      iconMagnification = DEFAULT_MAGNIFICATION,
-      disableMagnification = DEFAULT_DISABLEMAGNIFICATION,
-      iconDistance = DEFAULT_DISTANCE,
-      direction = "middle",
-      ...props
-    },
-    ref,
-  ) => {
+const Dock = forwardRef<HTMLDivElement, DockProps>(
+  ({ className, children, iconSize = DEFAULT_SIZE, iconMagnification = DEFAULT_MAGNIFICATION, disableMagnification = DEFAULT_DISABLEMAGNIFICATION, iconDistance = DEFAULT_DISTANCE, direction = "middle", ...props }, ref) => {
     const mouseX = useMotionValue(Infinity);
 
     const renderChildren = () => {
-      return React.Children.map(children, (child) => {
-        if (
-          React.isValidElement<DockIconProps>(child) &&
-          child.type === DockIcon
-        ) {
-          return React.cloneElement(child, {
+      return Children.map(children, (child) => {
+        if (isValidElement<DockIconProps>(child) && child.type === DockIcon) {
+          return cloneElement(child, {
             ...child.props,
-            mouseX: mouseX,
+            mouseX,
             size: iconSize,
             magnification: iconMagnification,
-            disableMagnification: disableMagnification,
+            disableMagnification,
             distance: iconDistance,
           });
         }
@@ -87,28 +63,18 @@ const Dock = React.forwardRef<HTMLDivElement, DockProps>(
 
 Dock.displayName = "Dock";
 
-export interface DockIconProps
-  extends Omit<MotionProps & React.HTMLAttributes<HTMLDivElement>, "children"> {
+export interface DockIconProps extends Omit<MotionProps & HTMLAttributes<HTMLDivElement>, "children"> {
   size?: number;
   magnification?: number;
   disableMagnification?: boolean;
   distance?: number;
   mouseX?: MotionValue<number>;
   className?: string;
-  children?: React.ReactNode;
+  children?: ReactNode;
   props?: PropsWithChildren;
 }
 
-const DockIcon = ({
-  size = DEFAULT_SIZE,
-  magnification = DEFAULT_MAGNIFICATION,
-  disableMagnification,
-  distance = DEFAULT_DISTANCE,
-  mouseX,
-  className,
-  children,
-  ...props
-}: DockIconProps) => {
+const DockIcon = ({ size = DEFAULT_SIZE, magnification = DEFAULT_MAGNIFICATION, disableMagnification, distance = DEFAULT_DISTANCE, mouseX, className, children, ...props }: DockIconProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const padding = Math.max(6, size * 0.2);
   const defaultMouseX = useMotionValue(Infinity);
@@ -119,25 +85,15 @@ const DockIcon = ({
   });
 
   const targetSize = disableMagnification ? size : magnification;
-
-  const sizeTransform = useTransform(
-    distanceCalc,
-    [-distance, 0, distance],
-    [size, targetSize, size],
-  );
-
-  const scaleSize = useSpring(sizeTransform, {
-    mass: 0.1,
-    stiffness: 150,
-    damping: 12,
-  });
+  const sizeTransform = useTransform(distanceCalc, [-distance, 0, distance], [size, targetSize, size]);
+  const scaleSize = useSpring(sizeTransform, { mass: 0.1, stiffness: 150, damping: 12 });
 
   return (
     <motion.div
       ref={ref}
       style={{ width: scaleSize, height: scaleSize, padding }}
       className={cn(
-        "flex aspect-square cursor-pointer items-center justify-center rounded-full text-foreground/75 text-xl font-light ",
+        "flex aspect-square cursor-pointer items-center justify-center rounded-full text-foreground/75 text-xl font-light",
         disableMagnification && "transition-colors hover:bg-muted-foreground",
         className,
       )}

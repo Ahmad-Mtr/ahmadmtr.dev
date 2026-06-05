@@ -1,18 +1,14 @@
 import { cn } from "@/lib/utils";
-import React from "react";
 import type { SVGProps } from "react";
 
-export default function Logo(
-  props: SVGProps<SVGSVGElement>,
-  className?: string
-) {
+export default function Logo(props: SVGProps<SVGSVGElement> & { className?: string }) {
+  const { className, ...rest } = props;
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
-      {...props}
+      {...rest}
       className={cn("size-6 md:size-7 rotate-60 text-temerald-200", className)}
-      //   style={{ transform: "rotate(90deg)" }}
     >
       <defs>
         <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">

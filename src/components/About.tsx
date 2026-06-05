@@ -1,31 +1,26 @@
-import Link from "next/link";
-import React from "react";
 import { Button } from "./ui/button";
 
 const About = () => {
   const currentYear = new Date().getFullYear();
   return (
     <div className="max-w-3xl mx-auto my-20 p-4 text-muted-foreground text-lg text-center">
-      <div className="">
+      <div>
         <label>Note: </label>
         <span>
           This Portfolio is Under Construction, you can contact me at:{" "}
-          <Button variant={"link"} className="p-0 m-0 align-baseline">
-            <Link href={"mailto:ahmadmtr@protonmail.com"}>
-              ahmadmtr@protonmail.com
-            </Link>
+          <Button variant={"link"} className="p-0 m-0 align-baseline" asChild>
+            <a href="mailto:ahmadmtr@protonmail.com">ahmadmtr@protonmail.com</a>
           </Button>
         </span>
       </div>
-      <div className="">
+      <div>
         <label>Old Portfolio: </label>
         <span>
-          <Button variant={"link"} className="p-0 m-0 align-baseline">
-            <Link href={"https://v1.ahmadmtr.dev"}>v1.ahmadmtr.dev</Link>
+          <Button variant={"link"} className="p-0 m-0 align-baseline" asChild>
+            <a href="https://v1.ahmadmtr.dev">v1.ahmadmtr.dev</a>
           </Button>
         </span>
       </div>
-
       <div className="text-sm text-center mt-2">
         <span>© {currentYear} AhmadMtr. All rights reserved.</span>
       </div>

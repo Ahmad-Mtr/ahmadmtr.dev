@@ -1,7 +1,6 @@
-"use client";
 import { AnimatePresence, motion } from "motion/react";
-import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import Logo from "./Logo";
 
 const Nav = () => {
@@ -10,27 +9,21 @@ const Nav = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollThreshold = window.innerHeight * 0.99;
-      setIsScrolled(window.scrollY > scrollThreshold);
+      setIsScrolled(window.scrollY > window.innerHeight * 0.99);
     };
-
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    document.body.style.overflow = isMobileMenuOpen ? "hidden" : "unset";
     return () => {
       document.body.style.overflow = "unset";
     };
   }, [isMobileMenuOpen]);
 
   const navLinks = [
-    { href: "#contact", label: "Contact" },
+    { href: "/contact", label: "Contact" },
     { href: "https://blog.ahmadmtr.dev", label: "Blog" },
     { href: "/resume.pdf", label: "View Resume" },
   ];
@@ -47,28 +40,24 @@ const Nav = () => {
         }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
       >
-        <Link href="/">
+        <Link to="/">
           <motion.span
             initial={{ opacity: 0, y: 16, filter: "blur(4px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{
-              duration: 0.8,
-              delay: 0.1,
-              ease: [0.16, 1, 0.3, 1],
-            }}
+            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 font-semibold text-lg md:text-2xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-temerald-300 inline-flex justify-center gap-x-2"
           >
             <Logo /> AhmadMtr
           </motion.span>
         </Link>
 
-        <nav className=" hidden md:inline-flex h-11  px-7 bg-gradient-to-t from-foreground/7 to-background/5 rounded-lg outline-1 outline-offset-[-0.50px] outline-foreground/10 backdrop-filter backdrop-blur-sm justify-center items-center gap-6 overflow-hidden text-foreground/60 text-sm  font-medium">
+        <nav className="hidden md:inline-flex h-11 px-7 bg-gradient-to-t from-foreground/7 to-background/5 rounded-lg outline-1 outline-offset-[-0.50px] outline-foreground/10 backdrop-filter backdrop-blur-sm justify-center items-center gap-6 overflow-hidden text-foreground/60 text-sm font-medium">
           {navLinks.map((link) => (
             <div
               key={link.href}
               className="justify-start transition-colors duration-100 hover:text-temerald-300 hover:underline"
             >
-              <Link href={link.href}>{link.label}</Link>
+              <a href={link.href}>{link.label}</a>
             </div>
           ))}
         </nav>
@@ -76,12 +65,8 @@ const Nav = () => {
         <motion.button
           initial={{ opacity: 0, y: 16, filter: "blur(4px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{
-            duration: 0.8,
-            delay: 0.2,
-            ease: [0.16, 1, 0.3, 1],
-          }}
-          className="md:hidden relative z-50 w-10 h-10 flex flex-col items-center justify-center gap-1.5 "
+          transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="md:hidden relative z-50 w-10 h-10 flex flex-col items-center justify-center gap-1.5"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label="Toggle mobile menu"
         >
@@ -95,9 +80,7 @@ const Nav = () => {
           />
           <motion.span
             className="w-6 h-0.5 bg-muted-foreground rounded-full"
-            animate={{
-              opacity: isMobileMenuOpen ? 0 : 1,
-            }}
+            animate={{ opacity: isMobileMenuOpen ? 0 : 1 }}
             transition={{ duration: 0.3 }}
           />
           <motion.span
@@ -122,7 +105,6 @@ const Nav = () => {
               className="fixed inset-0 z-40 bg-background/80 backdrop-blur-sm md:hidden"
               onClick={() => setIsMobileMenuOpen(false)}
             />
-
             <motion.nav
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
@@ -137,18 +119,15 @@ const Nav = () => {
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: 20 }}
-                    transition={{
-                      duration: 0.3,
-                      delay: index * 0.1,
-                    }}
+                    transition={{ duration: 0.3, delay: index * 0.1 }}
                   >
-                    <Link
+                    <a
                       href={link.href}
                       className="text-xl font-medium text-foreground/80 hover:text-temerald-300 transition-colors duration-200"
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
                       {link.label}
-                    </Link>
+                    </a>
                   </motion.div>
                 ))}
               </div>

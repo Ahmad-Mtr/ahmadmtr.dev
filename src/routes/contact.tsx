@@ -1,0 +1,22 @@
+import { createFileRoute } from "@tanstack/react-router"
+import Contact from "@/components/Contact"
+import Nav from "@/components/Nav"
+import Socials from "@/components/Socials"
+import { Spotlights } from "@/components/ui/spotlight"
+
+export const Route = createFileRoute("/contact")({ component: ContactPage })
+
+function ContactPage() {
+  return (
+    <div className="min-h-screen bg-background overflow-hidden">
+      <Spotlights className="hidden md:block" />
+      <div className="relative">
+        <Nav />
+        <main className="min-h-screen flex flex-col items-center justify-center isolate pt-16 pb-8">
+          <Contact />
+        </main>
+        <Socials />
+      </div>
+    </div>
+  )
+}
