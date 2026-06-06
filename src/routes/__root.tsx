@@ -1,6 +1,7 @@
-import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router"
+import { HeadContent, Scripts, createRootRoute, useRouter } from "@tanstack/react-router"
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
 import { TanStackDevtools } from "@tanstack/react-devtools"
+import { useEffect } from "react"
 
 import appCss from "../styles.css?url"
 
@@ -27,6 +28,21 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const router = useRouter()
+
+  useEffect(() => {
+    const handleNavigate = () => {
+      if (!document.startViewTransition) return
+      document.startViewTransition()
+    }
+
+    router.subscribe("onBeforeLoad", handleNavigate)
+
+    return () => {
+      router.unsubscribe("onBeforeLoad", handleNavigate)
+    }
+  }, [router])
+
   return (
     <html lang="en" className="dark">
       <head>

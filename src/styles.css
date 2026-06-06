@@ -188,3 +188,23 @@
     transform: translate(-50%, -40%) scale(1);
   }
 }
+
+::view-transition-old(root) {
+  animation: fadeOut 0.5s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+}
+
+::view-transition-new(root) {
+  animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
