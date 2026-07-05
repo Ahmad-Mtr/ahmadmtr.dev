@@ -13,6 +13,7 @@ const config = defineConfig({
       prerender: {
         enabled: true,
         crawlLinks: true,
+        filter: (page) => !/\.[a-z0-9]+$/i.test(page.path.split(/[?#]/)[0]!),
       },
     }),
     viteReact(),
