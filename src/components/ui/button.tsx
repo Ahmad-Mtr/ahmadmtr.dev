@@ -11,7 +11,7 @@ const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/80",
         // The revert-layer utilities hand focus back to .btn-cta, over the base ring and outline-none.
-        cta: "btn-cta border-0 font-[650] duration-250 focus-visible:[box-shadow:revert-layer] focus-visible:[outline-style:revert-layer] disabled:opacity-75 motion-reduce:transition-none",
+        cta: "btn-cta border-0 font-[600] duration-250 focus-visible:[box-shadow:revert-layer] focus-visible:[outline-style:revert-layer] disabled:opacity-75 motion-reduce:transition-none",
         outline:
           "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:
