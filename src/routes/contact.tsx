@@ -18,7 +18,7 @@ function ContactPage() {
       <Spotlights className="hidden md:block" />
       <div className="relative">
         <Nav />
-        <main className="min-h-screen flex flex-col items-center justify-center isolate pt-16 pb-8">
+        <main id="main" tabIndex={-1} className="outline-none min-h-screen flex flex-col items-center justify-center isolate pt-16 pb-8">
           <Contact />
         </main>
         <Socials />

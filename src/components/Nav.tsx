@@ -1,11 +1,22 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { ComponentProps } from "react";
 import Logo from "./Logo";
+
+// Contact is a route of this site, so it loads without a full page reload.
+const NavLink = ({ href, ...props }: ComponentProps<"a"> & { href: string }) =>
+  href === "/contact" ? (
+    <Link to="/contact" search={{ title: undefined, message: undefined }} {...props} />
+  ) : (
+    <a href={href} {...props} />
+  );
 
 const Nav = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,9 +27,27 @@ const Nav = () => {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = isMobileMenuOpen ? "hidden" : "unset";
+    if (!isMobileMenuOpen) return;
+
+    // While the menu covers the page, keep the page out of the tab order.
+    const main = document.getElementById("main");
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const close = () => setIsMobileMenuOpen(false);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      close();
+      menuButton.current?.focus();
+    };
+
+    document.body.style.overflow = "hidden";
+    main?.setAttribute("inert", "");
+    document.addEventListener("keydown", handleKeyDown);
+    desktop.addEventListener("change", close);
     return () => {
       document.body.style.overflow = "unset";
+      main?.removeAttribute("inert");
+      document.removeEventListener("keydown", handleKeyDown);
+      desktop.removeEventListener("change", close);
     };
   }, [isMobileMenuOpen]);
 
@@ -30,7 +59,7 @@ const Nav = () => {
 
   return (
     <>
-      <motion.div
+      <m.header
         className="fixed top-0 z-50 py-3 px-4 md:px-8 w-full transition-all duration-300 flex items-center justify-between"
         animate={{
           backgroundColor: isScrolled
@@ -41,14 +70,14 @@ const Nav = () => {
         transition={{ duration: 0.3, ease: "easeInOut" }}
       >
         <Link to="/">
-          <motion.span
+          <m.span
             initial={{ opacity: 0, y: 16, filter: "blur(4px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 font-semibold text-lg md:text-2xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-temerald-300 inline-flex justify-center gap-x-2"
           >
             <Logo /> AhmadMtr
-          </motion.span>
+          </m.span>
         </Link>
 
         <nav className="hidden md:inline-flex h-11 px-7 bg-gradient-to-t from-foreground/7 to-background/5 rounded-lg outline-1 outline-offset-[-0.50px] outline-foreground/10 backdrop-filter backdrop-blur-sm justify-center items-center gap-6 overflow-hidden text-foreground/60 text-sm font-medium">
@@ -57,20 +86,24 @@ const Nav = () => {
               key={link.href}
               className="justify-start transition-colors duration-100 hover:text-temerald-300 hover:underline"
             >
-              <a href={link.href}>{link.label}</a>
+              <NavLink href={link.href}>{link.label}</NavLink>
             </div>
           ))}
         </nav>
 
-        <motion.button
+        <m.button
+          ref={menuButton}
+          type="button"
           initial={{ opacity: 0, y: 16, filter: "blur(4px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           className="md:hidden relative z-50 w-10 h-10 flex flex-col items-center justify-center gap-1.5"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Toggle mobile menu"
+          aria-label="Menu"
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-menu"
         >
-          <motion.span
+          <m.span
             className="w-6 h-0.5 bg-muted-foreground rounded-full"
             animate={{
               rotate: isMobileMenuOpen ? 45 : 0,
@@ -78,12 +111,12 @@ const Nav = () => {
             }}
             transition={{ duration: 0.3 }}
           />
-          <motion.span
+          <m.span
             className="w-6 h-0.5 bg-muted-foreground rounded-full"
             animate={{ opacity: isMobileMenuOpen ? 0 : 1 }}
             transition={{ duration: 0.3 }}
           />
-          <motion.span
+          <m.span
             className="w-6 h-0.5 bg-muted-foreground rounded-full"
             animate={{
               rotate: isMobileMenuOpen ? -45 : 0,
@@ -91,13 +124,13 @@ const Nav = () => {
             }}
             transition={{ duration: 0.3 }}
           />
-        </motion.button>
-      </motion.div>
+        </m.button>
+      </m.header>
 
       <AnimatePresence>
         {isMobileMenuOpen && (
           <>
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -105,7 +138,8 @@ const Nav = () => {
               className="fixed inset-0 z-40 bg-background/80 backdrop-blur-sm md:hidden"
               onClick={() => setIsMobileMenuOpen(false)}
             />
-            <motion.nav
+            <m.nav
+              id="mobile-menu"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
@@ -114,24 +148,24 @@ const Nav = () => {
             >
               <div className="flex flex-col pt-24 px-8 gap-6">
                 {navLinks.map((link, index) => (
-                  <motion.div
+                  <m.div
                     key={link.href}
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: 20 }}
                     transition={{ duration: 0.3, delay: index * 0.1 }}
                   >
-                    <a
+                    <NavLink
                       href={link.href}
                       className="text-xl font-medium text-foreground/80 hover:text-temerald-300 transition-colors duration-200"
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
                       {link.label}
-                    </a>
-                  </motion.div>
+                    </NavLink>
+                  </m.div>
                 ))}
               </div>
-            </motion.nav>
+            </m.nav>
           </>
         )}
       </AnimatePresence>

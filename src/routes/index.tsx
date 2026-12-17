@@ -13,7 +13,7 @@ function Home() {
       <Spotlights className="hidden md:block" />
       <div className="relative">
         <Nav />
-        <main className="flex flex-col justify-center items-center isolate">
+        <main id="main" tabIndex={-1} className="outline-none flex flex-col justify-center items-center isolate">
           <Hero />
           <About />
         </main>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useSearch } from "@tanstack/react-router";
+import { Button } from "./ui/button";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -41,7 +42,7 @@ const Contact = () => {
       className="w-full max-w-lg mx-auto px-4 py-8 flex flex-col gap-6"
     >
       <div className="text-center">
-        <h2 className="text-2xl font-semibold text-foreground">Get in touch</h2>
+        <h1 className="text-2xl font-semibold text-foreground">Get in touch</h1>
       </div>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
@@ -67,7 +68,7 @@ const Contact = () => {
             required
             placeholder="What's this about?"
             defaultValue={prefillTitle ?? ""}
-            className="w-full rounded-md border border-border bg-muted/30 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/50 outline-none focus:ring-1 focus:ring-temerald-300 transition"
+            className="w-full rounded-md border border-border bg-muted/30 px-3 py-2 text-base md:text-sm text-foreground placeholder:text-muted-foreground/70 outline-none focus:ring-1 focus:ring-temerald-300 transition"
           />
         </div>
 
@@ -79,9 +80,10 @@ const Contact = () => {
             id="name"
             name="name"
             type="text"
+            autoComplete="name"
             required
             placeholder="Your name"
-            className="w-full rounded-md border border-border bg-muted/30 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/50 outline-none focus:ring-1 focus:ring-temerald-300 transition"
+            className="w-full rounded-md border border-border bg-muted/30 px-3 py-2 text-base md:text-sm text-foreground placeholder:text-muted-foreground/70 outline-none focus:ring-1 focus:ring-temerald-300 transition"
           />
         </div>
 
@@ -93,9 +95,10 @@ const Contact = () => {
             id="email"
             name="email"
             type="email"
+            autoComplete="email"
             required
             placeholder="you@example.com"
-            className="w-full rounded-md border border-border bg-muted/30 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/50 outline-none focus:ring-1 focus:ring-temerald-300 transition"
+            className="w-full rounded-md border border-border bg-muted/30 px-3 py-2 text-base md:text-sm text-foreground placeholder:text-muted-foreground/70 outline-none focus:ring-1 focus:ring-temerald-300 transition"
           />
         </div>
 
@@ -110,24 +113,30 @@ const Contact = () => {
             rows={5}
             placeholder="What's on your mind?"
             defaultValue={prefillMessage ?? ""}
-            className="w-full rounded-md border border-border bg-muted/30 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/50 outline-none focus:ring-1 focus:ring-temerald-300 transition resize-none"
+            className="w-full rounded-md border border-border bg-muted/30 px-3 py-2 text-base md:text-sm text-foreground placeholder:text-muted-foreground/70 outline-none focus:ring-1 focus:ring-temerald-300 transition resize-none"
           />
         </div>
 
-        <button
+        <Button
           type="submit"
+          variant="cta"
+          size="cta"
           disabled={status === "loading" || status === "success"}
-          className="mt-1 w-full rounded-md bg-temerald-300/15 border border-temerald-300/30 px-4 py-2 text-sm font-medium text-temerald-300 hover:bg-temerald-300/25 transition disabled:opacity-50 disabled:cursor-not-allowed"
+          className="mt-1 w-full"
         >
           {status === "loading"
             ? "Sending…"
             : status === "success"
               ? "Sent!"
               : "Send message"}
-        </button>
+        </Button>
+
+        <p role="status" className="sr-only">
+          {status === "loading" ? "Sending your message" : status === "success" ? "Your message was sent." : ""}
+        </p>
 
         {status === "error" && (
-          <p className="text-center text-sm text-destructive">
+          <p role="alert" className="text-center text-sm text-destructive">
             Something went wrong. Please try again.
           </p>
         )}

@@ -6,6 +6,8 @@ import tailwindcss from "@tailwindcss/vite"
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
+  // devtools() already pipes the console both ways; with Vite's own forwarding on, messages echo forever.
+  server: { forwardConsole: false },
   plugins: [
     devtools(),
     tailwindcss(),
