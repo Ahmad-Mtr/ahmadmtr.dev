@@ -242,11 +242,11 @@
       animation-duration: 3.4s;
     }
   }
-  .btn-cta:is(.is-lit, :focus-visible)::before {
+  .btn-cta:is(.is-lit, :focus-visible, [aria-busy="true"])::before {
     opacity: 1;
     animation-play-state: running;
   }
-  .btn-cta:is(.is-lit, :focus-visible)::after {
+  .btn-cta:is(.is-lit, :focus-visible, [aria-busy="true"])::after {
     animation-duration: 3.4s;
   }
   .btn-cta:hover,
@@ -285,6 +285,148 @@
       animation: none;
       transition: none;
     }
+  }
+}
+
+/* Motion, from the transitions.dev scale. Its --ease-out and --ease-in-out are left out:
+   Tailwind already uses those names. */
+:root {
+  --duration-stagger: 40ms;
+  --duration-micro: 80ms;
+  --duration-quick: 150ms;
+  --duration-fast: 250ms;
+  --duration-very-slow: 500ms;
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --distance-micro: 4px;
+  --distance-base: 8px;
+  --distance-medium: 12px;
+  --distance-large: 30px;
+  --blur-small: 2px;
+  --blur-medium: 3px;
+}
+
+/* Staggered entrance. Set --i, the place in the order, on the line or on its parent. */
+.t-stagger-line,
+.t-stagger-glass {
+  animation: t-stagger-in var(--duration-very-slow) var(--ease-smooth-out)
+    calc(var(--duration-stagger) * var(--i, 0)) backwards;
+}
+/* No blur on glass: a filter would change what it refracts. For the same reason, put this on the
+   glass itself and never on its parent, which would cut it off from the page while fading. */
+.t-stagger-glass {
+  animation-name: t-stagger-glass-in;
+}
+
+@keyframes t-stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--stagger-distance, var(--distance-medium)));
+    filter: blur(var(--blur-medium));
+  }
+}
+
+@keyframes t-stagger-glass-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--distance-medium));
+  }
+}
+
+/* Text swapped in place. */
+.t-text-swap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition:
+    transform var(--duration-quick) ease-in-out,
+    filter var(--duration-quick) ease-in-out,
+    opacity var(--duration-quick) ease-in-out;
+}
+.t-text-swap.is-entering {
+  animation: t-text-swap-in var(--duration-quick) ease-in-out;
+}
+.t-text-swap.is-exit {
+  transform: translateY(calc(var(--distance-micro) * -1));
+  filter: blur(var(--blur-small));
+  opacity: 0;
+}
+
+@keyframes t-text-swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--distance-micro));
+    filter: blur(var(--blur-small));
+  }
+}
+
+/* The check turns upright and settles while its stroke is drawn. */
+.t-success-check {
+  display: inline-block;
+  animation:
+    t-check-turn var(--duration-very-slow) var(--ease-smooth-out) backwards,
+    t-check-bob var(--duration-very-slow) var(--ease-bounce) backwards;
+}
+.t-success-check svg {
+  display: block;
+  overflow: visible;
+}
+.t-success-check path {
+  stroke-dasharray: 15; /* the path is 14.9 long */
+  animation: t-check-draw var(--duration-very-slow) var(--ease-smooth-out) var(--duration-micro) backwards;
+}
+
+@keyframes t-check-turn {
+  from {
+    opacity: 0;
+    transform: rotate(80deg);
+  }
+}
+
+@keyframes t-check-bob {
+  from {
+    translate: 0 var(--distance-base);
+  }
+}
+
+@keyframes t-check-draw {
+  from {
+    stroke-dashoffset: 15;
+  }
+}
+
+/* Grows and shrinks to the height of what is inside. */
+.t-acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-fast) var(--ease-smooth-out);
+}
+.t-acc-panel-inner {
+  overflow: hidden;
+  opacity: 0;
+  filter: blur(var(--blur-small));
+  transition:
+    opacity var(--duration-fast) var(--ease-smooth-out),
+    filter var(--duration-fast) var(--ease-smooth-out);
+}
+.t-acc-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.t-acc-panel[data-open="true"] .t-acc-panel-inner {
+  opacity: 1;
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-stagger-line,
+  .t-stagger-glass,
+  .t-text-swap,
+  .t-success-check,
+  .t-success-check path,
+  .t-acc-panel,
+  .t-acc-panel-inner {
+    animation: none;
+    transition: none;
   }
 }
 

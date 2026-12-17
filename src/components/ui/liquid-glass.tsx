@@ -176,6 +176,8 @@ export function LiquidGlass({
 
 function supportsUrlBackdropFilter() {
   if (typeof CSS === "undefined" || !CSS.supports) return false;
+  // Gecko blurs through simple SVG filters, but paints nothing for this displacement one.
+  if (CSS.supports("-moz-appearance", "none")) return false;
   return (
     CSS.supports("backdrop-filter", "url(#x)") ||
     CSS.supports("-webkit-backdrop-filter", "url(#x)")
