@@ -11,10 +11,16 @@ const CTA = ({ className }: { className?: string }) => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, delay: 3.0, ease: [0.16, 1, 0.3, 1] }}
       // No will-change on opacity: it would cut the glass off from the page behind it.
-      className={cn("flex flex-col items-stretch gap-4 sm:flex-row sm:items-center", className)}
+      className={cn(
+        "flex flex-col items-stretch gap-4 sm:flex-row sm:items-center",
+        className,
+      )}
     >
-      <Button asChild variant="cta" size="hero">
-        <Link to="/contact" search={{ title: "Schedule a Meeting", message: undefined }}>
+      <Button asChild variant="cta" size="hero" className="rounded-lg">
+        <Link
+          to="/contact"
+          search={{ title: "Schedule a Meeting", message: undefined }}
+        >
           Schedule a Meeting
         </Link>
       </Button>
@@ -25,7 +31,7 @@ const CTA = ({ className }: { className?: string }) => {
         asChild
         variant="secondary"
         size="hero"
-        className="relative isolate bg-none backdrop-blur-none focus-visible:border-temerald-200/30 focus-visible:ring-0 focus-visible:outline-3 focus-visible:outline-ring/50 focus-visible:outline-solid"
+        className="relative rounded-lg isolate bg-none backdrop-blur-none focus-visible:border-temerald-200/30 focus-visible:ring-0 focus-visible:outline-3 focus-visible:outline-ring/50 focus-visible:outline-solid"
       >
         <Link to="/work">
           {/* Inside the 1px border, so one pixel tighter than the button's rounded-xl. */}

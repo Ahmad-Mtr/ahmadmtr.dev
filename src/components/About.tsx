@@ -9,7 +9,7 @@ const About = () => {
         <span>
           This Portfolio is Under Construction, you can contact me at:{" "}
           <Button variant={"link"} className="p-0 m-0 align-baseline underline" asChild>
-            <a href="mailto:ahmadmtr@protonmail.com">ahmadmtr@protonmail.com</a>
+            <a href="mailto:contact@ahmadmtr.dev">contact@ahmadmtr.dev</a>
           </Button>
         </span>
       </div>
