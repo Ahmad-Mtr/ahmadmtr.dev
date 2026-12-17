@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200"><metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Description><dc:creator>RealFaviconGenerator</dc:creator><dc:source>https://realfavicongenerator.net</dc:source></rdf:Description></rdf:RDF></metadata><defs>
+    <linearGradient id="arch-fill" x1="0.35" y1="0" x2="0.65" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#F1E2C3"></stop>
+      <stop offset="55%" stop-color="#E1CD9F"></stop>
+      <stop offset="100%" stop-color="#C9AE76"></stop>
+    </linearGradient>
+  </defs><rect width="200" height="200" fill="#3B342B"></rect><path d="M 40,185 L 40,85 A 60,60 0 0 1 160,85 L 160,185 Z" fill="url(#arch-fill)"></path><path d="M 47,185 L 47,89 A 53,53 0 0 1 153,89 L 153,185" fill="none" stroke="#1C1208" stroke-width="0.8" stroke-opacity="0.18"></path></svg>

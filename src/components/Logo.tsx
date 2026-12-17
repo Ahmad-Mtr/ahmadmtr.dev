@@ -7,6 +7,7 @@ export default function Logo(props: SVGProps<SVGSVGElement> & { className?: stri
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
+      aria-hidden="true"
       {...rest}
       className={cn("size-6 md:size-7 rotate-60 text-temerald-200", className)}
     >

@@ -6,6 +6,8 @@ import tailwindcss from "@tailwindcss/vite"
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
+  // devtools() already pipes the console both ways; with Vite's own forwarding on, messages echo forever.
+  server: { forwardConsole: false },
   plugins: [
     devtools(),
     tailwindcss(),
@@ -13,7 +15,9 @@ const config = defineConfig({
       prerender: {
         enabled: true,
         crawlLinks: true,
-        filter: (page) => !/\.[a-z0-9]+$/i.test(page.path.split(/[?#]/)[0]!),
+        // Files are copied as they are, and a link with a query (/contact?title=…) would write over
+        // the plain page, since both go to the same file.
+        filter: (page) => !page.path.includes("?") && !/\.[a-z0-9]+$/i.test(page.path.split("#")[0]),
       },
     }),
     viteReact(),
