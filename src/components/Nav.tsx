@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import type { ComponentProps } from "react";
 import Logo from "./Logo";
+import { LiquidGlass } from "./ui/liquid-glass";
 
 // Contact is a route of this site, so it loads without a full page reload.
 const NavLink = ({ href, ...props }: ComponentProps<"a"> & { href: string }) =>
@@ -59,16 +60,20 @@ const Nav = () => {
 
   return (
     <>
-      <m.header
-        className="fixed top-0 z-50 py-3 px-4 md:px-8 w-full transition-all duration-300 flex items-center justify-between"
-        animate={{
-          backgroundColor: isScrolled
-            ? "rgba(255, 255, 255, 0.1)"
-            : "rgba(255, 255, 255, 0)",
-          backdropFilter: isScrolled ? "blur(12px)" : "blur(0px)",
-        }}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
-      >
+      <header className="fixed top-0 z-50 py-3 px-4 md:px-8 w-full flex items-center justify-between">
+        {/* A layer of its own: a backdrop-filter on the header would hide the page from the glass nav. */}
+        <m.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10"
+          initial={false}
+          animate={{
+            backgroundColor: isScrolled
+              ? "rgba(255, 255, 255, 0.1)"
+              : "rgba(255, 255, 255, 0)",
+            backdropFilter: isScrolled ? "blur(12px)" : "blur(0px)",
+          }}
+          transition={{ duration: 0.3, ease: "easeInOut" }}
+        />
         <Link to="/">
           <m.span
             initial={{ opacity: 0, y: 16, filter: "blur(4px)" }}
@@ -80,7 +85,17 @@ const Nav = () => {
           </m.span>
         </Link>
 
-        <nav className="hidden md:inline-flex h-11 px-7 bg-gradient-to-t from-foreground/7 to-background/5 rounded-lg outline-1 outline-offset-[-0.50px] outline-foreground/10 backdrop-filter backdrop-blur-sm justify-center items-center gap-6 overflow-hidden text-foreground/60 text-sm font-medium">
+        <nav className="relative isolate hidden md:inline-flex h-11 px-7 rounded-lg outline-1 outline-offset-[-0.50px] outline-foreground/10 justify-center items-center gap-6 overflow-hidden text-foreground/60 text-sm font-medium">
+          <LiquidGlass
+            aria-hidden="true"
+            radius={8}
+            scale={66}
+            aberration={7.5}
+            bevelDepth={37}
+            frost={2.8}
+            tint={0}
+            className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-foreground/7 to-background/5"
+          />
           {navLinks.map((link) => (
             <div
               key={link.href}
@@ -125,7 +140,7 @@ const Nav = () => {
             transition={{ duration: 0.3 }}
           />
         </m.button>
-      </m.header>
+      </header>
 
       <AnimatePresence>
         {isMobileMenuOpen && (
