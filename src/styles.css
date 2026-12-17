@@ -3,6 +3,7 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/mona-sans";
+@import "lenis/dist/lenis.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -199,10 +200,11 @@
       0 0 0 1px color-mix(in srgb, var(--primary) 60%, transparent),
       0 10px 30px -10px color-mix(in srgb, var(--primary) 60%, transparent),
       0 0 60px -14px color-mix(in srgb, var(--primary) 50%, transparent);
+    /* Out a little slower than in (the :hover rule below). */
     transition:
-      transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
-      box-shadow 0.25s,
-      background-color 0.25s;
+      transform var(--duration-medium) var(--ease-smooth-out),
+      box-shadow var(--duration-medium) var(--ease-smooth-out),
+      background-color var(--duration-medium) var(--ease-smooth-out);
   }
   .btn-cta::before,
   .btn-cta::after {
@@ -223,7 +225,7 @@
     -webkit-mask-image: radial-gradient(circle var(--led-spot) at var(--mx, 50%) var(--my, 50%), #000, rgb(0 0 0 / 0.5) 45%, transparent);
     mask-image: radial-gradient(circle var(--led-spot) at var(--mx, 50%) var(--my, 50%), #000, rgb(0 0 0 / 0.5) 45%, transparent);
     opacity: 0;
-    transition: opacity 0.35s ease;
+    transition: opacity var(--duration-fast) ease-out;
     animation: btn-cta-drift 0.6s linear infinite paused;
   }
   /* The shimmer: a band of white that only lights the LEDs as it passes. */
@@ -251,6 +253,7 @@
   }
   .btn-cta:hover,
   .btn-cta:focus-visible {
+    transition-duration: var(--duration-fast);
     transform: translateY(-2px);
     --cta-base: color-mix(in oklab, var(--primary), white 30%);
     box-shadow:
@@ -288,6 +291,75 @@
   }
 }
 
+/* The cursor before Cursor.tsx runs, and for a pen or touch with no script: the triangle of the
+   logo, pointing up and left, in the color of the text. Hollow over things that can be clicked.
+   Fields keep the text cursor. To change the colors, they're
+   --foreground (#d4dff3) and --background (#121111) of the dark theme, as hex. */
+:root {
+  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 3L17 8.6L8.6 17Z' fill='%23d4dff3' stroke='%23121111' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M3 3L17 8.6L8.6 17Z' fill='%23d4dff3' stroke='%23d4dff3' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, default;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 3L17 8.6L8.6 17Z' fill='%23121111' stroke='%23121111' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M3 3L17 8.6L8.6 17Z' fill='%23121111' fill-opacity='0.5' stroke='%23d4dff3' stroke-width='1.75' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, pointer;
+}
+@media (pointer: fine) {
+  html {
+    cursor: var(--cursor-default);
+  }
+  :where(a[href], button:not(:disabled), [role="button"], label[for], select, summary) {
+    cursor: var(--cursor-pointer);
+  }
+  :where(input:not([type="button"], [type="submit"], [type="checkbox"], [type="radio"]), textarea, [contenteditable]) {
+    cursor: text;
+  }
+}
+
+/* Once Cursor.tsx runs, it draws the triangle itself, so it can turn: the system's is hidden,
+   apart from the text cursor in fields. Its point is the tip, 3px in from the corner. */
+html.has-cursor {
+  --cursor-default: none;
+  --cursor-pointer: none;
+}
+.site-cursor {
+  position: fixed;
+  top: -3px;
+  left: -3px;
+  z-index: 100;
+  pointer-events: none;
+  /* Its own layer in a page change, so it never fades with the page. */
+  view-transition-name: site-cursor;
+  transition: opacity var(--duration-quick) ease-out;
+}
+.site-cursor[data-state="hidden"] {
+  opacity: 0;
+}
+.site-cursor svg {
+  display: block;
+  transform-origin: 3px 3px;
+  transition:
+    rotate var(--duration-fast) var(--ease-smooth-out),
+    scale var(--duration-quick) var(--ease-smooth-out);
+}
+/* Over something clickable it turns to point straight up, with a little overshoot. */
+.site-cursor[data-state="pointer"] svg {
+  rotate: 45deg;
+  transition-timing-function: var(--ease-bounce), var(--ease-smooth-out);
+}
+.site-cursor[data-pressed] svg {
+  scale: 0.85;
+  transition-duration: var(--duration-fast), var(--duration-micro);
+}
+::view-transition-group(site-cursor),
+::view-transition-new(site-cursor) {
+  animation: none;
+}
+::view-transition-old(site-cursor) {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-cursor,
+  .site-cursor svg {
+    transition: none;
+  }
+}
+
 /* Motion, from the transitions.dev scale. Its --ease-out and --ease-in-out are left out:
    Tailwind already uses those names. */
 :root {
@@ -295,15 +367,139 @@
   --duration-micro: 80ms;
   --duration-quick: 150ms;
   --duration-fast: 250ms;
+  --duration-medium: 350ms;
+  --duration-slow: 400ms;
   --duration-very-slow: 500ms;
   --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --ease-bounce-strong: cubic-bezier(0.34, 3.85, 0.64, 1);
+  --scale-small: 0.98;
   --distance-micro: 4px;
   --distance-base: 8px;
   --distance-medium: 12px;
   --distance-large: 30px;
   --blur-small: 2px;
   --blur-medium: 3px;
+}
+
+/* The secondary button (button.tsx; on the home page the green is on its glass, CTA.tsx). The
+   green washes in evenly over 400ms and out over 500ms, so it reads as a fade and not a switch;
+   the lift is quicker. Unlayered, so it wins over the button's transition-all. The gradient's
+   stops are registered colors in Tailwind, so they ease like any color. */
+.btn-secondary,
+.btn-secondary-fill {
+  transition:
+    translate var(--duration-medium) var(--ease-smooth-out),
+    scale var(--duration-quick) var(--ease-smooth-out),
+    border-color var(--duration-very-slow) ease-in-out,
+    color var(--duration-very-slow) ease-in-out,
+    --tw-gradient-from var(--duration-very-slow) ease-in-out,
+    --tw-gradient-to var(--duration-very-slow) ease-in-out;
+}
+.btn-secondary:is(:hover, :focus-visible),
+.group\/button:is(:hover, :focus-visible) .btn-secondary-fill {
+  transition-duration:
+    var(--duration-fast),
+    var(--duration-quick),
+    var(--duration-slow),
+    var(--duration-slow),
+    var(--duration-slow),
+    var(--duration-slow);
+}
+.btn-secondary:active {
+  transition-duration:
+    var(--duration-fast),
+    var(--duration-micro),
+    var(--duration-slow),
+    var(--duration-slow),
+    var(--duration-slow),
+    var(--duration-slow);
+}
+.btn-secondary > svg {
+  transition: translate var(--duration-medium) var(--ease-smooth-out);
+}
+.btn-secondary:hover > svg {
+  transition-duration: var(--duration-fast);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-secondary,
+  .btn-secondary-fill,
+  .btn-secondary > svg {
+    transition: none;
+  }
+}
+
+/* The contact form's constellation. A star with data-lit="true" is on. The lines are drawn one
+   after the other once the form is sent, and then it all glows once. */
+.constellation-line {
+  stroke-width: 0.4;
+  stroke-opacity: 0.45;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 700ms var(--ease-smooth-out) calc(var(--i) * 250ms + 150ms),
+    opacity var(--duration-quick) ease-out calc(var(--i) * 250ms + 150ms);
+}
+.constellation[data-complete="true"] .constellation-line {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+.constellation-halo,
+.constellation-spark {
+  opacity: 0;
+  transform: scale(0.3);
+  transition:
+    opacity var(--duration-fast) ease-out,
+    transform var(--duration-very-slow) var(--ease-bounce);
+}
+.constellation-ring {
+  stroke-opacity: 0.6;
+}
+.constellation-ring,
+.constellation-label {
+  transition: opacity var(--duration-fast) ease-out;
+}
+.constellation-label {
+  opacity: 0.45;
+}
+.constellation-star[data-lit="true"] {
+  .constellation-halo,
+  .constellation-spark {
+    opacity: 1;
+    transform: none;
+  }
+  .constellation-ring {
+    opacity: 0;
+  }
+  .constellation-label {
+    opacity: 0.85;
+  }
+}
+.constellation[data-complete="true"] {
+  .constellation-halo {
+    animation: constellation-halo-glow 1.6s ease-in-out 1.4s;
+  }
+  .constellation-line {
+    animation: constellation-line-glow 1.6s ease-in-out 1.4s;
+  }
+}
+@keyframes constellation-halo-glow {
+  40% {
+    transform: scale(2);
+  }
+}
+@keyframes constellation-line-glow {
+  40% {
+    stroke-opacity: 0.8;
+    stroke-width: 0.7;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .constellation * {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* Staggered entrance. Set --i, the place in the order, on the line or on its parent. */
@@ -441,12 +637,40 @@
   }
 }
 
+/* Page changes (router.tsx): the old page fades out quickly while the new one rises in with a
+   little blur, and the header (Nav.tsx) holds still above both. */
 ::view-transition-old(root) {
-  animation: fadeOut 0.5s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+  animation: fadeOut var(--duration-quick) ease-out both;
 }
 
 ::view-transition-new(root) {
-  animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+  animation: page-in var(--duration-fast) var(--ease-smooth-out) both;
+}
+
+/* The header gets its name only while a page change runs: a named element stops anything inside
+   it from seeing the page behind, which would leave the nav's glass with nothing to bend. */
+:active-view-transition .site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--distance-base));
+    filter: blur(var(--blur-medium));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -457,7 +681,11 @@
 
   ::view-transition-old(root),
   ::view-transition-new(root) {
-    animation: none;
+    animation: fadeIn var(--duration-quick) ease-out both;
+  }
+
+  ::view-transition-old(root) {
+    animation-name: fadeOut;
   }
 }
 

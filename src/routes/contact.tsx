@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Contact from "@/components/Contact";
+import { seo } from "@/lib/seo";
 import Nav from "@/components/Nav";
 import Socials from "@/components/Socials";
 import { StarsBackground } from "@/components/StarsBackground";
-import { Spotlights } from "@/components/ui/spotlight";
 
 export const Route = createFileRoute("/contact")({
+  head: () => seo("contact"),
   validateSearch: (search: Record<string, unknown>) => ({
     title: typeof search.title === "string" ? search.title : undefined,
     message: typeof search.message === "string" ? search.message : undefined,
@@ -17,7 +18,6 @@ function ContactPage() {
   return (
     <div className="relative min-h-screen overflow-hidden">
       <StarsBackground />
-      <Spotlights className="hidden md:block" />
       <div className="relative">
         <Nav />
         <main

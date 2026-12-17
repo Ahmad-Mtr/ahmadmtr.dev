@@ -14,8 +14,9 @@ const buttonVariants = cva(
         cta: "btn-cta border-0 font-[600] duration-250 focus-visible:[box-shadow:revert-layer] focus-visible:[outline-style:revert-layer] disabled:opacity-75 motion-reduce:transition-none",
         outline:
           "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+        // Hover lifts it and washes it green. The timing is .btn-secondary in styles.css.
         secondary:
-          "border-temerald-200/30 bg-gradient-to-b from-foreground/10 to-background/5 text-foreground/95 backdrop-blur-sm duration-300 ease-in-out hover:from-temerald-400/20 hover:to-transparent motion-reduce:transition-none",
+          "btn-secondary border-temerald-200/30 bg-gradient-to-b from-foreground/10 to-background/5 text-foreground/95 backdrop-blur-sm hover:-translate-y-0.5 hover:border-temerald-200/50 hover:from-temerald-400/20 hover:to-transparent hover:text-foreground focus-visible:-translate-y-0.5 active:scale-(--scale-small) hover:[&>svg]:translate-x-0.5 hover:[&>svg]:-translate-y-0.5 motion-reduce:hover:translate-y-0",
         ghost:
           "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
         destructive:

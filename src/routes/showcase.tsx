@@ -2,10 +2,11 @@ import { createFileRoute } from "@tanstack/react-router"
 import { ArrowRight } from "lucide-react"
 import Nav from "@/components/Nav"
 import { Button } from "@/components/ui/button"
+import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
 export const Route = createFileRoute("/showcase")({
-  head: () => ({ meta: [{ title: "Showcase | AhmadMtr.dev" }] }),
+  head: () => seo("showcase"),
   component: ShowcasePage,
 })
 

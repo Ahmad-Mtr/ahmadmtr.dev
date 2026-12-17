@@ -1,10 +1,13 @@
-import { HeadContent, Scripts, createRootRoute, useRouter } from "@tanstack/react-router"
+import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router"
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
 import { TanStackDevtools } from "@tanstack/react-devtools"
 import { LazyMotion, MotionConfig, domAnimation } from "motion/react"
 import { useEffect } from "react"
 import monaSans from "@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2?url"
 import { initBtnLed } from "@/lib/btn-led"
+import { site, structuredData } from "@/lib/seo"
+import SmoothScroll from "@/components/SmoothScroll"
+import Cursor from "@/components/Cursor"
 
 import appCss from "../styles.css?url"
 
@@ -13,14 +16,22 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "AhmadMtr.dev" },
-      { name: "description", content: "My personal portfolio website." },
+      { name: "theme-color", content: site.themeColor },
+      { name: "color-scheme", content: "dark" },
+      { name: "author", content: site.author },
+      // Each route sets its own title, description, canonical link and link previews (seo()).
+      { title: site.name },
+      { name: "description", content: site.description },
     ],
     links: [
       { rel: "preload", href: monaSans, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico" },
+      { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
+      { rel: "icon", href: "/icon.svg", type: "image/svg+xml" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      { rel: "manifest", href: "/manifest.json" },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(structuredData) }],
   }),
   notFoundComponent: () => (
     <main id="main" tabIndex={-1} className="container mx-auto p-4 pt-16">
@@ -32,20 +43,9 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
-  const router = useRouter()
-
   useEffect(() => {
     initBtnLed()
   }, [])
-
-  useEffect(() => {
-    const handleNavigate = () => {
-      if (!document.startViewTransition) return
-      document.startViewTransition()
-    }
-
-    return router.subscribe("onBeforeLoad", handleNavigate)
-  }, [router])
 
   return (
     <html lang="en" className="dark">
@@ -61,8 +61,11 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         </a>
         {/* Components use `m`, so only the animation features in domAnimation are shipped. */}
         <LazyMotion features={domAnimation} strict>
-          <MotionConfig reducedMotion="user">{children}</MotionConfig>
+          <MotionConfig reducedMotion="user">
+            <SmoothScroll>{children}</SmoothScroll>
+          </MotionConfig>
         </LazyMotion>
+        <Cursor />
         <TanStackDevtools
           config={{ position: "bottom-right" }}
           plugins={[{ name: "Tanstack Router", render: <TanStackRouterDevtoolsPanel /> }]}
