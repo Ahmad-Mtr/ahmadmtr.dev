@@ -8,6 +8,10 @@ export function getRouter() {
     scrollRestoration: true,
     defaultPreload: "intent",
     defaultPreloadStaleTime: 0,
+    // Pages cross-fade (styles.css). Hash and search changes stay on the page, so they don't.
+    defaultViewTransition: {
+      types: ({ pathChanged }) => (pathChanged ? ["page"] : false),
+    },
   })
 
   return router

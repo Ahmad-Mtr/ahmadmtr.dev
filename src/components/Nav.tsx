@@ -6,18 +6,33 @@ import type { ComponentProps } from "react";
 import Logo from "./Logo";
 import { LiquidGlass } from "./ui/liquid-glass";
 
-// Contact is a route of this site, so it loads without a full page reload.
-const NavLink = ({ href, ...props }: ComponentProps<"a"> & { href: string }) =>
-  href === "/contact" ? (
-    <Link to="/contact" search={{ title: undefined, message: undefined }} {...props} />
-  ) : (
-    <a href={href} {...props} />
-  );
+// Contact and Resume are routes of this site, so they load without a full page reload.
+const NavLink = ({ href, ...props }: ComponentProps<"a"> & { href: string }) => {
+  if (href === "/contact")
+    return <Link to="/contact" search={{ title: undefined, message: undefined }} {...props} />;
+  if (href === "/resume") return <Link to="/resume" {...props} />;
+  return <a href={href} {...props} />;
+};
 
-const Nav = () => {
+// The logo and the menu button rise in once, on the first page. Each page renders its own nav,
+// so without this they would rise in again on every page change.
+let introPlayed = false;
+const INTRO = { opacity: 0, y: 16, filter: "blur(4px)" };
+
+// --ease-smooth-out and the durations of the motion scale in styles.css, in seconds for motion.
+const SMOOTH_OUT = [0.22, 1, 0.36, 1] as const;
+const FAST = 0.25;
+const QUICK = 0.15;
+
+/** `blur`: whether the page blurs behind the whole header once scrolled by about a screen. */
+const Nav = ({ blur = true }: { blur?: boolean }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const [intro] = useState(() => !introPlayed);
+  useEffect(() => {
+    introPlayed = true;
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -55,28 +70,28 @@ const Nav = () => {
   const navLinks = [
     { href: "/contact", label: "Contact" },
     { href: "https://blog.ahmadmtr.dev", label: "Blog" },
-    { href: "/resume.pdf", label: "View Resume" },
+    { href: "/resume", label: "Resume" },
   ];
 
   return (
     <>
-      <header className="fixed top-0 z-50 py-3 px-4 md:px-8 w-full flex items-center justify-between">
+      {/* Named, so it stays put while the pages cross-fade beneath it (styles.css). */}
+      <header className="site-header fixed top-0 z-50 py-3 px-4 md:px-8 w-full flex items-center justify-between">
         {/* A layer of its own: a backdrop-filter on the header would hide the page from the glass nav. */}
-        <m.div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10"
-          initial={false}
-          animate={{
-            backgroundColor: isScrolled
-              ? "rgba(255, 255, 255, 0.1)"
-              : "rgba(255, 255, 255, 0)",
-            backdropFilter: isScrolled ? "blur(12px)" : "blur(0px)",
-          }}
-          transition={{ duration: 0.3, ease: "easeInOut" }}
-        />
+        {blur && (
+          <m.div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10"
+            initial={false}
+            animate={{
+              backdropFilter: isScrolled ? "blur(12px)" : "blur(0px)",
+            }}
+            transition={{ duration: FAST, ease: SMOOTH_OUT }}
+          />
+        )}
         <Link to="/">
           <m.span
-            initial={{ opacity: 0, y: 16, filter: "blur(4px)" }}
+            initial={intro ? INTRO : false}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 font-semibold text-lg md:text-2xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-temerald-300 inline-flex justify-center gap-x-2"
@@ -92,14 +107,14 @@ const Nav = () => {
             scale={66}
             aberration={7.5}
             bevelDepth={37}
-            frost={2.8}
+            frost={1.0}
             tint={0}
             className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-foreground/7 to-background/5"
           />
           {navLinks.map((link) => (
             <div
               key={link.href}
-              className="justify-start transition-colors duration-100 hover:text-temerald-300 hover:underline"
+              className="justify-start underline decoration-transparent underline-offset-4 transition-colors duration-(--duration-quick) ease-out hover:text-temerald-300 hover:decoration-current"
             >
               <NavLink href={link.href}>{link.label}</NavLink>
             </div>
@@ -109,7 +124,7 @@ const Nav = () => {
         <m.button
           ref={menuButton}
           type="button"
-          initial={{ opacity: 0, y: 16, filter: "blur(4px)" }}
+          initial={intro ? INTRO : false}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           className="md:hidden relative z-50 w-10 h-10 flex flex-col items-center justify-center gap-1.5"
@@ -124,12 +139,12 @@ const Nav = () => {
               rotate: isMobileMenuOpen ? 45 : 0,
               y: isMobileMenuOpen ? 8 : 0,
             }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: FAST, ease: SMOOTH_OUT }}
           />
           <m.span
             className="w-6 h-0.5 bg-muted-foreground rounded-full"
             animate={{ opacity: isMobileMenuOpen ? 0 : 1 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: FAST, ease: SMOOTH_OUT }}
           />
           <m.span
             className="w-6 h-0.5 bg-muted-foreground rounded-full"
@@ -137,7 +152,7 @@ const Nav = () => {
               rotate: isMobileMenuOpen ? -45 : 0,
               y: isMobileMenuOpen ? -8 : 0,
             }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: FAST, ease: SMOOTH_OUT }}
           />
         </m.button>
       </header>
@@ -147,32 +162,36 @@ const Nav = () => {
           <>
             <m.div
               initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
+              animate={{ opacity: 1, transition: { duration: FAST, ease: "easeOut" } }}
+              exit={{ opacity: 0, transition: { duration: QUICK, ease: "easeOut" } }}
               className="fixed inset-0 z-40 bg-background/80 backdrop-blur-sm md:hidden"
               onClick={() => setIsMobileMenuOpen(false)}
             />
             <m.nav
               id="mobile-menu"
+              // A panel: in over 400ms, out a little quicker.
               initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+              animate={{ x: 0, transition: { duration: 0.4, ease: SMOOTH_OUT } }}
+              exit={{ x: "100%", transition: { duration: 0.35, ease: SMOOTH_OUT } }}
               className="fixed top-0 right-0 z-45 h-full w-3/4 max-w-sm bg-gradient-to-b from-background to-background/95 backdrop-blur-lg border-l border-foreground/10 md:hidden"
             >
               <div className="flex flex-col pt-24 px-8 gap-6">
                 {navLinks.map((link, index) => (
                   <m.div
                     key={link.href}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: 20 }}
-                    transition={{ duration: 0.3, delay: index * 0.1 }}
+                    // In one after the other behind the panel; out all at once, with no wait.
+                    initial={{ opacity: 0, x: 12, filter: "blur(3px)" }}
+                    animate={{
+                      opacity: 1,
+                      x: 0,
+                      filter: "blur(0px)",
+                      transition: { duration: 0.5, ease: SMOOTH_OUT, delay: 0.1 + index * 0.04 },
+                    }}
+                    exit={{ opacity: 0, x: 12, transition: { duration: QUICK, ease: "easeOut" } }}
                   >
                     <NavLink
                       href={link.href}
-                      className="text-xl font-medium text-foreground/80 hover:text-temerald-300 transition-colors duration-200"
+                      className="text-xl font-medium text-foreground/80 hover:text-temerald-300 transition-colors duration-(--duration-quick) ease-out"
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
                       {link.label}

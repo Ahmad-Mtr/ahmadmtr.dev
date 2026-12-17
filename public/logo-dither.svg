@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 120 100">
+  <!-- The logo in a soft glow, for the resume's dither: the lighter a part, the more dots it
+       gets. Black is empty. -->
+  <defs>
+    <radialGradient id="glow" cx="0.5" cy="0.62" r="0.62">
+      <stop offset="0" stop-color="#454545" />
+      <stop offset="0.55" stop-color="#1c1c1c" />
+      <stop offset="1" stop-color="#000" />
+    </radialGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8c8c8" />
+      <stop offset="1" stop-color="#8c8c8c" />
+    </linearGradient>
+  </defs>
+  <rect width="120" height="100" fill="url(#glow)" />
+  <g transform="translate(60 54) rotate(60) scale(1.5) translate(-12 -12)">
+    <path fill="url(#shade)" d="m12.866 3l9.526 16.5a1 1 0 0 1-.866 1.5H2.474a1 1 0 0 1-.866-1.5L11.134 3a1 1 0 0 1 1.732 0" />
+  </g>
+</svg>

@@ -43,7 +43,7 @@ const CTA = ({ className }: { className?: string }) => {
             bevelDepth={37}
             frost={2.8}
             tint={0}
-            className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-foreground/10 to-background/5 group-hover/button:from-temerald-400/20 group-hover/button:to-transparent"
+            className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-foreground/10 to-background/5 btn-secondary-fill group-hover/button:from-temerald-400/20 group-hover/button:to-transparent"
           />
           See My Work
         </Link>

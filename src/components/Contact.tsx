@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearch } from "@tanstack/react-router";
+import Constellation from "./Constellation";
 import LocalTime from "./LocalTime";
 import SubmitLabel from "./SubmitLabel";
 import { Button } from "./ui/button";
@@ -38,8 +39,26 @@ const GlassField = ({ children }: { children: React.ReactNode }) => (
 );
 
 const Contact = () => {
-  const { title: prefillTitle, message: prefillMessage } = useSearch({ from: "/contact" });
+  const { title: prefillTitle, message: prefillMessage } = useSearch({
+    from: "/contact",
+  });
   const [status, setStatus] = useState<Status>("idle");
+  const [filled, setFilled] = useState<Array<string>>([]);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Only what's valid counts, so a half-typed email address doesn't.
+  const updateFilled = () => {
+    const fields =
+      formRef.current?.querySelectorAll<HTMLInputElement>("[required]") ?? [];
+    setFilled(
+      Array.from(fields).flatMap((field) =>
+        field.validity.valid ? field.name : [],
+      ),
+    );
+  };
+
+  // Fields can start out filled, from the link or by the browser.
+  useEffect(updateFilled, []);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -75,15 +94,19 @@ const Contact = () => {
       className="w-full max-w-lg mx-auto px-6 py-8 flex flex-col gap-6 lg:max-w-none lg:flex-row lg:items-end lg:justify-between lg:gap-16 lg:px-8"
     >
       {/* One column on desktop. On smaller screens the details drop below the form. */}
-      <div className="contents lg:flex lg:max-w-md lg:flex-col lg:gap-8">
-        <p className="t-stagger-line text-foreground/80 text-pretty lg:text-2xl lg:leading-snug lg:font-light">
-          We used to be guided by <span className="text-primary">Stars</span>.
-          Let's draw a Constellation. Whether a project in mind, to collaborate,
-          or have a role for me, I'm all in.
+      <div className="contents lg:relative lg:flex lg:flex-1 lg:flex-col lg:justify-end lg:gap-8 lg:self-stretch">
+        {/* Above the text, or around it once there is room next to the form. */}
+        <Constellation
+          filled={filled}
+          complete={status === "success"}
+          className="t-stagger-line hidden w-full flex-1 [--i:2] lg:block xl:absolute xl:inset-0 xl:h-full"
+        />
+        <p className="t-stagger-line text-foreground/80 text-pretty lg:max-w-md lg:text-2xl lg:leading-snug lg:font-light">
+          Let's draw a <span className="text-primary">constellation</span>.
+          Whether you have a project in mind, an idea to build together, or a
+          role for me, I'm all in.
         </p>
-        <dl
-          className="t-stagger-line order-last flex flex-wrap gap-x-10 gap-y-3 text-sm [--i:6] lg:order-0 lg:[--i:1]"
-        >
+        <dl className="t-stagger-line order-last flex flex-wrap gap-x-10 gap-y-3 text-sm [--i:6] lg:order-0 lg:[--i:1]">
           <div className="flex flex-col gap-1">
             <dt className="sr-only">Email</dt>
             <dd>
@@ -109,8 +132,10 @@ const Contact = () => {
       </div>
 
       <form
+        ref={formRef}
         onSubmit={handleSubmit}
-        className="flex flex-col gap-4 lg:w-full lg:max-w-120"
+        onInput={updateFilled}
+        className="flex flex-col gap-4 lg:w-120 lg:shrink-0"
       >
         <input
           type="hidden"
@@ -124,7 +149,10 @@ const Contact = () => {
         />
 
         <div className="flex flex-col gap-1.5 [--i:1]">
-          <label htmlFor="title" className="t-stagger-line text-sm text-muted-foreground">
+          <label
+            htmlFor="title"
+            className="t-stagger-line text-sm text-muted-foreground"
+          >
             Title
           </label>
           <GlassField>
@@ -141,7 +169,10 @@ const Contact = () => {
         </div>
 
         <div className="flex flex-col gap-1.5 [--i:2]">
-          <label htmlFor="name" className="t-stagger-line text-sm text-muted-foreground">
+          <label
+            htmlFor="name"
+            className="t-stagger-line text-sm text-muted-foreground"
+          >
             Name
           </label>
           <GlassField>
@@ -158,7 +189,10 @@ const Contact = () => {
         </div>
 
         <div className="flex flex-col gap-1.5 [--i:3]">
-          <label htmlFor="email" className="t-stagger-line text-sm text-muted-foreground">
+          <label
+            htmlFor="email"
+            className="t-stagger-line text-sm text-muted-foreground"
+          >
             Email
           </label>
           <GlassField>
@@ -175,7 +209,10 @@ const Contact = () => {
         </div>
 
         <div className="flex flex-col gap-1.5 [--i:4]">
-          <label htmlFor="message" className="t-stagger-line text-sm text-muted-foreground">
+          <label
+            htmlFor="message"
+            className="t-stagger-line text-sm text-muted-foreground"
+          >
             Message
           </label>
           <GlassField>
@@ -202,7 +239,10 @@ const Contact = () => {
             status === "success" && "disabled:opacity-100",
           )}
         >
-          <SubmitLabel label={submitLabels[status]} done={status === "success"} />
+          <SubmitLabel
+            label={submitLabels[status]}
+            done={status === "success"}
+          />
         </Button>
 
         <p role="status" className="sr-only">

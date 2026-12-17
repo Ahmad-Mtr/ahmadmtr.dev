@@ -17,3 +17,8 @@ todos.json
 # Local Netlify folder
 .netlify
 
+
+# Made by scripts/seo.tsx on every build
+public/og/
+public/sitemap.xml
+public/llms.txt
